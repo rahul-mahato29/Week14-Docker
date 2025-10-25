@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  docker-db:
+    image: postgres
+    container_name: docker-db
+    environment:
+      POSTGRES_DB: dockerDB
+      POSTGRES_USER: rahul
+      POSTGRES_PASSWORD: password
+    volumes:
+      - docker-db-data:/var/lib/postgresql/data
+    networks:
+      - myNetwork
+
+  docker-service:
+    image: rahulmahato29/week14-docker
+    container_name: docker-service
+    ports:
+      - '8081:8081'
+    networks:
+      - myNetwork
+    depends_on:
+      - docker-db
+
+volumes:
+    docker-db-data:
+
+networks:
+  myNetwork:
+
